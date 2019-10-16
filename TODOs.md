@@ -1,1 +1,55 @@
 This page is for recording TODOs, and making README as simple as possible.
+
+## 해결해야할 문제
+
+POST를 받는 것까진 쉽다. POST를 받았을 때 모델 컨버팅을 하는 방법은?
+
+1. 먼저 USDZ convert를 활성화한다.
+
+노드가 접근하는 쉘이 이 디렉토리라 가정을 하고
+
+```bash
+cd usdpython_0
+./USD.command
+```
+
+2. 변환을 한다
+
+```bash
+usdzconvert ../model.glb ../model.usdz
+```
+
+이제 이 과정속에서 노드와 쉘간의 통신만 어떻게 처리하면 되는데.
+
+### 해법
+
+`app.js` 파일에서 다음 로직을 구현한다.
+
+```js
+const express = require('express');
+const { exec } = require('child_process');
+const app = express();
+
+app.post('/', (req, res) => {
+  exec('sh glb2usdz.sh');
+  res.send("Done!");
+});
+```
+
+`glb2usdz.sh` 파일은 다음과 같이 구성되어 있다.
+
+```bash
+#!/bin/sh
+cd usdpython_0
+BASEPATH=$(dirname "$0")
+export PATH=$PATH:$BASEPATH/USD:$PATH:$BASEPATH/usdzconvert;
+export PYTHONPATH=$PYTHONPATH:$BASEPATH/USD/lib/python
+usdzconvert ../model.glb ../model.usdz
+```
+
+루트 디렉토리의 `model.glb`를 `model.usdz`로 바꾸는데 성공.
+
+### 추가 문제 발생
+
+1. Mac이 아니면 usdzconvert 사용 자체가 불가능하다면? 사실 이 모든게 꿈이라면? 그런데 그것이 실제로 일어났습니다. 현재 맥에서만 사용 가능한듯.
+2. 파일 이름에 대한 원칙이 필요하다. 실제 저장은 어떤 방식으로 할건지? 계속 사용자가 그걸 확인할 수 있게 하려면 사용자 정보가 있거나, 이름이 있거나 해야할 것 같은데.
