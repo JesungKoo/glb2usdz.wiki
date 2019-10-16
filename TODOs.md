@@ -1,5 +1,38 @@
 This page is for recording TODOs, and making README as simple as possible.
 
+0. git & gitignore
+
+```bash
+echo "node_modules" > .gitignore
+git init
+```
+
+1. 익스프레스 서버 만들기
+
+```bash
+npm i --save express 
+```
+
+템플릿 엔진은 ejs로
+```bash
+npm i ejs
+```
+
+2. 간단한 POST
+
+```html
+<form method="post" class="convert">
+  <button type="submit">Convert!</button>
+</form>
+```
+
+3. 앱이 POST를 받으면
+
+```js
+app.post('/', (req, res) => res.send('POST Req'));
+```
+
+
 ## 해결해야할 문제
 
 POST를 받는 것까진 쉽다. POST를 받았을 때 모델 컨버팅을 하는 방법은?
