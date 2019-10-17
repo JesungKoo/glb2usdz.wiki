@@ -89,3 +89,7 @@ usdzconvert ../model.glb ../model.usdz
 TODO: express 내장 body-parser로 할 수 있도록 처리하기
 
 다리 단면을 직사각형으로 하는 기능도 구현할지??
+
+
+ES6 모듈로 불러올 수 있도록 코드 다듬기
+https://threejs.org/docs/#manual/en/introduction/Import-via-modules
